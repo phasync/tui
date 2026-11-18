@@ -186,8 +186,8 @@ The first package is the event loop. phasync/tui runs on any loop through `fiber
 if your application already runs on Revolt, Amp or ReactPHP, install `fiber-interop/revolt`,
 `fiber-interop/amp` or `fiber-interop/react` instead of `fiber-interop/phasync`, and the
 library uses the loop you have. (Without an adapter the first `Tui::run()` throws
-`fiber\NotConfiguredException` naming the four.) Optional: ext-phasync 2.0.7+ (bundled with
-`phasync/phasync`) captures `echo` of a PHP coroutine into a window; ext-pcntl gives immediate
+`fiber\NotConfiguredException` naming the four.) Optional: ext-swerve 0.1.0+
+(`pie install phasync/ext-swerve`) captures `echo` of a PHP coroutine into a window; ext-pcntl gives immediate
 resizes and terminal restore on SIGTERM. PHP 8.3 or later, ext-gd for `Canvas`.
 
 **A first program**, `examples/kitchen-sink.php`: a little of everything on one screen, no
@@ -288,7 +288,7 @@ One primitive, one structure:
    draws its own widgets with escape sequences too (cells written once can be copied between
    surfaces with `copyArea()` and `drawArea()`).
 2. **Producers** ([docs](docs/producers.md)): what writes into a Surface. A program in a `Pty`,
-   a PHP closure with `Surface::run()` (whose `echo` is captured with ext-phasync), or your own
+   a PHP closure with `Surface::run()` (whose `echo` is captured with ext-swerve), or your own
    code with the `Ansi` helper. Input goes back through `$surface->input`.
 3. **Hosting** ([docs](docs/hosting.md)): a Surface hosts other Surfaces through `Viewport`s, to
    any depth. What a host shows is its own cells with its windows copied over them, to any
@@ -653,7 +653,7 @@ The examples with a class start on a `Tty` themselves and need a terminal.
   or Ctrl-B and an arrow switch, Ctrl-B q quits; it runs inside itself as tmux runs in tmux.
 - `examples/host.php <command...>`: any command in a window, e.g. `php examples/host.php claude`.
 - `examples/coroutine-pane.php`: a shell next to a PHP coroutine printing progress bars and
-  colours (with `echo` under ext-phasync).
+  colours (with `echo` under ext-swerve).
 - `examples/dashboard.php`: the dashboard at the top: three jobs, their events and release
   notes in under sixty lines without a class; `--inline`, `--theme=light|mono`.
 - `examples/graphs.php`: a live graph of two series, a logo of paths and a photo on `Canvas`
@@ -720,7 +720,7 @@ resizes, focus, paste, scrollback and copy working at every level.
 
 ```bash
 vendor/bin/pest                                           # the tests
-php -d extension=vendor/phasync/phasync/ext/phasync-8.5-nts-x86_64-glibc.so vendor/bin/pest
+php -d extension=phasync.so -d extension=swerve.so vendor/bin/pest      # also echo capture; PHASYNC_EXT_SO and SWERVE_EXT_SO run its example test
 composer grammar                                          # recompile src/Surface/ansi.cpeg
 ```
 

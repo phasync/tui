@@ -65,7 +65,7 @@ so quitting the program) hangs its program up.
 
 ```php
 $task = $surface->run(function (Surface $surface) {
-    echo "\e[32mready\e[0m\n";                 // captured with ext-phasync
+    echo "\e[32mready\e[0m\n";                 // captured with ext-swerve
     $surface->write("works everywhere\r\n");   // always works
     $name = $surface->input->read();           // what the user types into this surface
 });
@@ -75,8 +75,8 @@ fiber\await($task);
 `run(Closure $code): object` runs `$code` in a new coroutine as the producer of the surface and
 returns its awaitable. The closure receives the surface.
 
-- **With ext-phasync 2.0.7 or later loaded** (`Surface::canCaptureOutput()` is true; an older ext-phasync counts as absent), the closure runs under
-  `phasync\ext\sapi()`: everything it prints with `echo`, `print`, `printf` or `var_dump()` lands
+- **With ext-swerve 0.1.0 or later loaded** (`Surface::canCaptureOutput()` is true; ext-phasync alone no longer has `sapi()`), the closure runs under
+  `Swerve\ext\sapi()`: everything it prints with `echo`, `print`, `printf` or `var_dump()` lands
   in the surface, including the output of coroutines it starts (they are awaited before it
   ends). Output made for a terminal (colours, `\r` progress bars, symfony/console and
   laravel/prompts-style ANSI) renders as it would in one. Note that `echo "\n"` is a line feed

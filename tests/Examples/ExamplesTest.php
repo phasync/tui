@@ -109,12 +109,14 @@ it('runs coroutine-pane: a shell and a printing coroutine', function () {
         expect($t->waitFor('exited with status 7', 5))->toBeTrue()->and($t->text())->toContain('goodbye')
             ->and($app->pty()->wait(6))->toBe(0);
     });
-    $ext = __DIR__ . '/../../vendor/phasync/phasync/ext/phasync-8.5-nts-x86_64-glibc.so';
-    if (is_file($ext) && \PHP_VERSION_ID >= 80500 && !extension_loaded('phasync')) {
+    // echo capture needs ext-swerve (and ext-phasync): PHASYNC_EXT_SO and SWERVE_EXT_SO name their .so files
+    $phasync = (string) getenv('PHASYNC_EXT_SO');
+    $swerve  = (string) getenv('SWERVE_EXT_SO');
+    if (is_file($phasync) && is_file($swerve) && !extension_loaded('phasync') && !extension_loaded('swerve')) {
         example('coroutine-pane.php', [], function (FakeTerminal $t, Terminal $app) use ($test) {
             expect($t->waitFor('php: echo', 10))->toBeTrue();
             $test($t, $app);
-        }, ['-d', "extension=$ext"]);
+        }, ['-d', "extension=$phasync", '-d', "extension=$swerve"]);
     }
 });
 

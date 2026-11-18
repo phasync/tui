@@ -1301,9 +1301,9 @@ final class Surface implements \Stringable
      * Run $code in a new coroutine as the producer of this surface; returns its awaitable (pass it
      * to `fiber\await()`). Must be called inside `fiber\run()`.
      *
-     * $code receives the surface. With ext-phasync 2.0.7 or later loaded, everything the coroutine prints with
+     * $code receives the surface. With ext-swerve 0.1.0 or later loaded, everything the coroutine prints with
      * `echo`, `print`, `printf` or `var_dump()` lands in this surface, including output of
-     * coroutines it starts (they are awaited before it ends). Without ext-phasync output is not
+     * coroutines it starts (they are awaited before it ends). Without ext-swerve output is not
      * captured: write with `$surface->write()`, which works in both cases. `STDOUT` is never
      * captured. Either way escape sequences render as in a terminal, so output made for one
      * (colors, progress bars from symfony/console, cursor movement) looks right.
@@ -1321,13 +1321,13 @@ final class Surface implements \Stringable
     }
 
     /**
-     * True when `run()` captures `echo` output: ext-phasync 2.0.7 or later is loaded (older
-     * versions have a different `sapi()` contract and are treated as absent).
+     * True when `run()` captures `echo` output: ext-swerve 0.1.0 or later is loaded (`sapi()` lives in
+     * ext-swerve; ext-phasync 2.0.x before 2.1 had it too, and is treated as absent).
      */
     public static function canCaptureOutput(): bool
     {
-        return \function_exists('phasync\ext\sapi')
-            && version_compare((string) phpversion('phasync'), SurfaceSapi::MIN_EXT_VERSION, '>=');
+        return \function_exists('Swerve\ext\sapi')
+            && version_compare((string) phpversion('swerve'), SurfaceSapi::MIN_EXT_VERSION, '>=');
     }
 
     /**

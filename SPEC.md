@@ -31,8 +31,8 @@ or `await_any`, or compared with `===` against `fiber\current()` (api 0.3.1), ne
 (the owner of `fiber-interop/api` would rather add the primitive than have libraries guess), and
 until it is filled the library does without, in the plain way, even at some cost.
 
-ext-phasync is optional: with it, `phasync\ext\sapi()` routes a coroutine's `echo` into a Surface
-(the one place that may mention phasync, guarded by `function_exists`); without it, the application
+ext-swerve is optional: with it, `Swerve\ext\sapi()` routes a coroutine's `echo` into a Surface
+(the one place that may mention the extension, guarded by `function_exists`); without it, the application
 calls `$surface->write()`.
 
 Audience: any PHP developer writing a command-line program, not only phasync users. The API must
@@ -130,7 +130,7 @@ A grid of cells with its own `cols` × `rows`, independent of the screen, plus s
   from the child or `/proc`. Exposes exit status, `wait()`, `kill()`. The environment sets
   `TERM=xterm-256color` and `COLORTERM` to match what the Surface implements.
 - **Coroutine**: `Surface::run(Closure)` runs the closure in a coroutine of the Surface's. With
-  ext-phasync the closure runs under `phasync\ext\sapi()` so its `echo`/`print`/`printf` and
+  ext-swerve the closure runs under `Swerve\ext\sapi()` so its `echo`/`print`/`printf` and
   `fwrite(STDOUT)`-free output lands in the Surface; without it, the closure receives the Surface
   and writes with `$surface->write()`. Document the difference plainly. Either way `symfony/console`
   or `laravel/prompts`-style ANSI output in the closure renders correctly, because the Surface is a
@@ -597,7 +597,7 @@ both can be tried by hand; tests drive them through a root on a `FakeTerminal` a
   `charm/parsing` only if the compiled parser needs it at runtime; dev: `fiber-interop/phasync`,
   `pestphp/pest`), all from Packagist.
 - `src/`, `tests/` (Pest, run with `vendor/bin/pest` under the phasync adapter, green; also green
-  with ext-phasync loaded via `php -d extension=vendor/phasync/phasync/ext/phasync-8.5-nts-x86_64-glibc.so`,
+  with ext-swerve loaded (`php -d extension=.../swerve.so`, which needs ext-phasync),
   where the `echo`-capture path is exercised). The VT parser has
   known-answer tests for every sequence class above and tests from recorded real program output
   (e.g. `ls --color`, a `symfony/console` progress bar, `vim` startup/exit, `htop` frames captured
