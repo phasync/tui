@@ -4,9 +4,9 @@
  * A shell next to a PHP coroutine that prints: both are producers writing into a Surface.
  *
  *     php examples/coroutine-pane.php
- *     php -d extension=phasync.so examples/coroutine-pane.php     # with ext-phasync: echo is captured
+ *     php -d extension=phasync.so -d extension=swerve.so examples/coroutine-pane.php     # with ext-swerve: echo is captured
  *
- * The right pane runs a closure with `Surface::run()`. With ext-phasync loaded, what it prints
+ * The right pane runs a closure with `Surface::run()`. With ext-swerve loaded, what it prints
  * with `echo` lands in the pane; without it, `echo` would go to the real terminal, so the closure
  * writes with `$surface->write()` instead. Either way its colors, `\r` progress bars and cursor
  * movement render as in a terminal, because the pane is one.
@@ -79,7 +79,7 @@ fiber\run(function () use ($tty) {
     $pty = Pty::start(getenv('SHELL') ?: '/bin/sh', $shell);
 
     $php->run(function (Surface $pane) use ($tty) {
-        // with ext-phasync echo is captured; without it, write to the surface
+        // with ext-swerve echo is captured; without it, write to the surface
         $out = Surface::canCaptureOutput() ? fn(string $s) => print($s) : fn(string $s) => $pane->write($s);
         $out("\e[?25l");
         for ($round = 1; $tty->isAttached(); $round++) {
