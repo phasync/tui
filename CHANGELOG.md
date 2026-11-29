@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-11-29)
 
+- `Surface::run()` captures `echo` output with ext-swerve 0.1.0 or later (`Swerve\ext\sapi()`). `sapi()` moved out of ext-phasync in 2.1.0, so with ext-phasync 2.1 and tui 0.1.0 output was no longer captured. `Surface::canCaptureOutput()` says whether it is.
 - **`Tty` uses PHP's `Io\Terminal\Terminal` where it exists** (the io_terminal RFC, proposed
   for PHP 8.7): raw mode is a `ModeToken` lease and the size is `getSize()`, read when asked,
   instead of running `stty -g`, `stty raw -echo`, `stty <saved>` and `stty size`. Elsewhere
