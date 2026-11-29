@@ -2,6 +2,7 @@
 
 ## 0.1.1 (2026-11-29)
 
+- Sixel images keep their colours and transparency with the GD bundled with PHP (Docker's `docker-php-ext-install gd`, setup-php): its quantiser turned pure red into `fc0305` and painted transparent pixels near-black. An image of at most 256 colours is now encoded with its exact colours, and opacity comes from each source pixel; GD's quantiser reduces only larger palettes.
 - `Surface::run()` captures `echo` output with ext-swerve 0.1.0 or later (`Swerve\ext\sapi()`). `sapi()` moved out of ext-phasync in 2.1.0, so with ext-phasync 2.1 and tui 0.1.0 output was no longer captured. `Surface::canCaptureOutput()` says whether it is.
 - **`Tty` uses PHP's `Io\Terminal\Terminal` where it exists** (the io_terminal RFC, proposed
   for PHP 8.7): raw mode is a `ModeToken` lease and the size is `getSize()`, read when asked,
