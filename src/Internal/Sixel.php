@@ -214,26 +214,47 @@ final class Sixel
     }
 
     /**
-     * The sixel string (DCS to ST) of a true-colour GD image: its colours reduced to at most
-     * $colours (GD's quantiser, dithered), pixels mostly transparent left unpainted (P2 = 1),
-     * the raster attributes giving its exact size.
+     * The sixel string (DCS to ST) of a GD image: its colours exactly when there are at most
+     * $colours of them, else reduced to $colours (GD's quantiser, dithered); pixels mostly
+     * transparent left unpainted (P2 = 1), the raster attributes giving its exact size.
      */
     public static function encode(\GdImage $image, int $colours = 256): string
     {
         $w = imagesx($image);
         $h = imagesy($image);
-        $palette = imagecreatetruecolor($w, $h);
-        imagealphablending($palette, false);
-        imagesavealpha($palette, true);
-        imagecopy($palette, $image, 0, 0, 0, 0, $w, $h);
-        imagetruecolortopalette($palette, true, max(2, min(256, $colours)));
-        $out = "\eP0;1;0q\"1;1;$w;$h";
-        $total = imagecolorstotal($palette);
-        $opaque = [];
-        for ($k = 0; $k < $total; $k++) {
-            $rgba = imagecolorsforindex($palette, $k);
-            $opaque[$k] = $rgba['alpha'] < 64;
+        $colours = max(2, min(256, $colours));
+        if (!imageistruecolor($image)) {
+            $copy = imagecreatetruecolor($w, $h);
+            imagealphablending($copy, false);
+            imagesavealpha($copy, true);
+            imagecopy($copy, $image, 0, 0, 0, 0, $w, $h);
+            $image = $copy;
         }
+        // GD's quantiser shifts colours even when it need not (the GD bundled with PHP turns pure
+        // red into fc0305) and may fold a transparent pixel into an opaque entry: it is used only
+        // for an image of more than $colours colours, and opacity always comes from the source pixel.
+        $exact = [];
+        for ($y = 0; $y < $h && null !== $exact; $y++) {
+            for ($x = 0; $x < $w; $x++) {
+                $c = imagecolorat($image, $x, $y);
+                if ((($c >> 24) & 0x7F) < 64 && !isset($exact[$c & 0xFFFFFF])) {
+                    if (\count($exact) === $colours) {
+                        $exact = null;
+                        break;
+                    }
+                    $exact[$c & 0xFFFFFF] = \count($exact);
+                }
+            }
+        }
+        $palette = null;
+        if (null === $exact) {
+            $palette = imagecreatetruecolor($w, $h);
+            imagealphablending($palette, false);
+            imagesavealpha($palette, true);
+            imagecopy($palette, $image, 0, 0, 0, 0, $w, $h);
+            imagetruecolortopalette($palette, true, $colours);
+        }
+        $out = "\eP0;1;0q\"1;1;$w;$h";
         $used = [];
         $bands = '';
         for ($y0 = 0; $y0 < $h; $y0 += 6) {
@@ -243,8 +264,9 @@ final class Sixel
             for ($y = $y0; $y < $last; $y++) {
                 $bit = 1 << ($y - $y0);
                 for ($x = 0; $x < $w; $x++) {
-                    $k = imagecolorat($palette, $x, $y);
-                    if ($opaque[$k] ?? false) {
+                    $c = imagecolorat($image, $x, $y);
+                    if ((($c >> 24) & 0x7F) < 64) {
+                        $k = null === $palette ? $exact[$c & 0xFFFFFF] : imagecolorat($palette, $x, $y);
                         $bits[$k][$x] = ($bits[$k][$x] ?? 0) | $bit;
                     }
                 }
@@ -276,9 +298,15 @@ final class Sixel
                 $bands .= self::run($char, $run);
             }
         }
+        $rgbOf = null === $palette ? array_flip($exact) : [];
         foreach ($used as $k => $_) {
-            $rgba = imagecolorsforindex($palette, $k);
-            $out .= "#$k;2;" . (int) round($rgba['red'] * 100 / 255) . ';' . (int) round($rgba['green'] * 100 / 255) . ';' . (int) round($rgba['blue'] * 100 / 255);
+            if (null === $palette) {
+                $rgb = $rgbOf[$k];
+                [$r, $g, $b] = [($rgb >> 16) & 0xFF, ($rgb >> 8) & 0xFF, $rgb & 0xFF];
+            } else {
+                ['red' => $r, 'green' => $g, 'blue' => $b] = imagecolorsforindex($palette, $k);
+            }
+            $out .= "#$k;2;" . (int) round($r * 100 / 255) . ';' . (int) round($g * 100 / 255) . ';' . (int) round($b * 100 / 255);
         }
         return $out . $bands . "\e\\";
     }
