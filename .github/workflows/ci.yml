@@ -7,7 +7,9 @@ on:
 
 jobs:
   tests:
-    runs-on: ubuntu-latest
+    # tmux 3.5+ (ubuntu-26.04) keeps a tab as \t in capture-pane, which the reference tests
+    # cannot turn back into cells without the tab stops; 24.04 has tmux 3.4
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
