@@ -52,9 +52,9 @@ kitty or WezTerm window, so examples and `--headless` output matter.
 
 ## 3. `Canvas` with the browser's 2D context (SPEC 10.1)
 
-The drawing API is **not** implemented here: it is the separate library **phasync/canvas**
-(`/home/frode/dev/phasync/canvas`, require it as a path repository with `symlink: true` and
-`"phasync/canvas": "*"`; read its README first). It is being written in parallel with this
+The drawing API is **not** implemented here: it is the separate library **charm/canvas (then named phasync/canvas)**
+(`/home/frode/dev/charm/canvas`, require it as a path repository with `symlink: true` and
+`"charm/canvas": "*"`; read its README first). It is being written in parallel with this
 version: do items 1, 2, 5 and the image half of 4 first, and start item 3 last; if the directory
 has no README yet when you get there, finish everything else, commit, and look again (it will be
 there within the hour); do not write a 2D context of your own. It gives `new Canvas($w, $h)->getContext()` with
@@ -63,7 +63,7 @@ the browser's `CanvasRenderingContext2D` methods over GD or Imagick, and outputs
 only the terminal half:
 
 `new Canvas(draw: fn(Context $c) => ..., marker: 'auto')`, an element like any other (size from
-the layout, `class:` utilities apply). The closure receives phasync/canvas's context; coordinates
+the layout, `class:` utilities apply). The closure receives charm/canvas's context; coordinates
 are floats in the canvas's own units (cells with fractions by default; the element sets a
 `scale()` so one unit is one cell on every backend). `$c->resolution()` is added on the element
 side (dots or pixels per cell). Markers: `braille` (2x4 dots per cell; a cell's dots share one
@@ -75,7 +75,7 @@ without images degrades to `quarter` without the program changing. A canvas whos
 reads a `State` redraws when it changes, and one whose drawing did not change paints nothing
 (compare the PNG bytes or the dot bitmap). Pointer: a canvas with `onMouse:` asks for any-motion
 tracking; its events carry `x`, `y` in canvas units (cell centre; SGR-Pixels 1016 comes in beta2).
-If phasync/canvas lacks something the element needs, say exactly what in DEVNOTES (and in the
+If charm/canvas lacks something the element needs, say exactly what in DEVNOTES (and in the
 report's `runtimeLimits`) instead of working around it here.
 
 Tests: a drawing on `braille` against recorded dot grids; the same drawing on `braille` and
