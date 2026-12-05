@@ -18,7 +18,7 @@
  * quit or both shells have exited: the shells are hung up and the terminal is given back.
  */
 
-require __DIR__ . '/../vendor/autoload.php';
+require is_file(__DIR__ . '/../vendor/autoload.php') ? __DIR__ . '/../vendor/autoload.php' : __DIR__ . '/../../../autoload.php';
 
 use phasync\Tui\Color;
 use phasync\Tui\Component;

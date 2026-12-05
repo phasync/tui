@@ -4,7 +4,7 @@
 // notes, styled with utility classes only, stacked under 80 columns. Ctrl-Q quits.
 //     php examples/dashboard.php [--inline] [--theme=dark|light|mono]
 
-require __DIR__ . '/../vendor/autoload.php';
+require is_file(__DIR__ . '/../vendor/autoload.php') ? __DIR__ . '/../vendor/autoload.php' : __DIR__ . '/../../../autoload.php';
 
 use phasync\Tui\Component\{Log, Markdown, ProgressBar, Spinner};
 use phasync\Tui\Element\{Box, Column, Help, Row, Text};

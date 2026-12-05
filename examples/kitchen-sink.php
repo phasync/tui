@@ -9,7 +9,7 @@
  *     TUI_HEADLESS=80x24 php examples/kitchen-sink.php   # the screen as text, without a terminal
  */
 
-require __DIR__ . '/../vendor/autoload.php';
+require is_file(__DIR__ . '/../vendor/autoload.php') ? __DIR__ . '/../vendor/autoload.php' : __DIR__ . '/../../../autoload.php';
 
 use phasync\Tui\Component\{Button, Canvas, CanvasContext, Checkbox, Confirm, Dialog, Editor, Log, ProgressBar, Select, Spinner};
 use phasync\Tui\Element\{Box, Column, Help, Row, Text};

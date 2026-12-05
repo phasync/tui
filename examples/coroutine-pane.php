@@ -17,7 +17,7 @@
  * panes for three seconds (a window on top of the Stack), then the program ends.
  */
 
-require __DIR__ . '/../vendor/autoload.php';
+require is_file(__DIR__ . '/../vendor/autoload.php') ? __DIR__ . '/../vendor/autoload.php' : __DIR__ . '/../../../autoload.php';
 
 use phasync\Tui\Ansi;
 use phasync\Tui\Color;

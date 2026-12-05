@@ -17,7 +17,7 @@
  * Ctrl-Q quits.
  */
 
-require __DIR__ . '/../vendor/autoload.php';
+require is_file(__DIR__ . '/../vendor/autoload.php') ? __DIR__ . '/../vendor/autoload.php' : __DIR__ . '/../../../autoload.php';
 
 use phasync\Tui\Component\{Canvas, CanvasContext};
 use phasync\Tui\Element\{Box, Column, Help, Row, Text};

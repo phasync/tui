@@ -400,3 +400,13 @@ describe('hyperlinks', function () {
             ->and($env(['TERM' => 'xterm-256color']))->toBeNull();
     });
 });
+
+// Regression: a program run without a terminal said only "Not a terminal", and nothing of the way to run it without one
+test('a Tty without a terminal says so, and points at Tui::headless()', function () {
+    $in = fopen('php://memory', 'r');
+    $out = fopen('php://memory', 'w');
+    run(function () use ($in, $out) {
+        expect(fn () => (new phasync\Tui\Tty($in, $out))->attach(new Surface()))
+            ->toThrow(RuntimeException::class, 'Tui::headless(');
+    });
+});
