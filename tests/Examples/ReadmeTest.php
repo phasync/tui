@@ -17,11 +17,19 @@ use phasync\Tui\Tui;
 use function fiber\run;
 use function fiber\sleep;
 
+/** A README program without the lines that start the file (`<?php` and the autoloader), as eval() takes it. */
+function readmeCode(string $block): string
+{
+    $head = "<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\n";
+
+    return str_starts_with($block, $head) ? substr($block, strlen($head)) : $block;
+}
+
 it('opens with the dashboard, as examples/dashboard.php has it', function () {
     $readme = (string) file_get_contents(__DIR__ . '/../../README.md');
     $dashboard = (string) file_get_contents(__DIR__ . '/../../examples/dashboard.php');
     preg_match('/```php\n(.*?)```/s', $readme, $m);
-    expect($m[1])->toBe(substr($dashboard, strpos($dashboard, 'use phasync')))
+    expect(readmeCode($m[1]))->toBe(substr($dashboard, strpos($dashboard, 'use phasync')))
         ->and($readme)->toContain('docs/cookbook.md')
         ->and(strpos($readme, '╭ build'))->toBeLessThan(strpos($readme, '```php'));     // the screenshot first
 });
@@ -31,7 +39,7 @@ it('runs the one-file program of the README and of docs/components.md on an in-m
     preg_match('/```php\n((?:(?!```).)*Working….*?)```/s', $text, $m);
     expect($m[1])->toContain('Tui::inline(fn() => new Column([')->toContain('fiber\go(');
     // as written, but faster, and headless: the screen is read, then Ctrl-Q
-    $code = str_replace(['fiber\sleep(0.05)', 'Tui::inline(', "]), keys:"], ['fiber\sleep(0.002)', '$t = Tui::headless(', "]), 60, 8, inline: true, keys:"], $m[1], $count);
+    $code = str_replace(['fiber\sleep(0.05)', 'Tui::inline(', "]), keys:"], ['fiber\sleep(0.002)', '$t = Tui::headless(', "]), 60, 8, inline: true, keys:"], readmeCode($m[1]), $count);
     $code = str_replace("]);\n});", "]);\n    readmeWorking(\$t);\n});", $code, $more);
     $count += $more;
     expect($count)->toBe(4);
@@ -41,7 +49,7 @@ it('runs the one-file program of the README and of docs/components.md on an in-m
 it('runs the README\'s styled screen: utility classes and markup, side by side when wide, stacked when narrow', function () {
     $readme = (string) file_get_contents(__DIR__ . '/../../README.md');
     preg_match('/```php\n((?:(?!```).)*lg:flex-row.*?)```/s', $readme, $m);
-    $code = str_replace('Tui::run(', '$GLOBALS[\'readmeStyled\'] = (', $m[1], $count);
+    $code = str_replace('Tui::run(', '$GLOBALS[\'readmeStyled\'] = (', readmeCode($m[1]), $count);
     expect($count)->toBe(1);
     eval($code);
     run(function () {
@@ -78,7 +86,7 @@ function readmeWorking(FakeTerminal $t): void
 it('runs the README\'s first program with a class: resizes keep the text, focus moves, Ctrl-Q ends everything', function () {
     $readme = (string) file_get_contents(__DIR__ . '/../../README.md');
     preg_match('/```php\n((?:(?!```).)*final class App.*?)```/s', $readme, $m);
-    $code = preg_replace('/^fiber\\\\run\(.*$/m', '', $m[1]);
+    $code = preg_replace('/^fiber\\\\run\(.*$/m', '', readmeCode($m[1]));
     expect($m[1])->toContain('fiber\run(fn() => (new App())->start(new Tty()));');
     eval($code);
 
