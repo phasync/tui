@@ -14,11 +14,14 @@ composer require fiber-interop/phasync phasync/tui
 
 PHP 8.3 to 8.6 with ext-mbstring, and for now ext-gd: charm/canvas, which draws `Canvas`, still
 requires it. Debian and Ubuntu: `apt install php8.3-gd php8.3-mbstring`. The official Docker images
-have mbstring; gd needs its libraries first, and FreeType and JPEG for text and photos:
+up to 8.5 have mbstring, the php:8.6 ones do not; gd needs its libraries first, and FreeType and
+JPEG for text and photos:
 
 ```bash
 apt-get update && apt-get install -y libpng-dev libjpeg-dev libfreetype-dev
 docker-php-ext-configure gd --with-freetype --with-jpeg && docker-php-ext-install gd
+# php:8.6 images only
+apt-get install -y libonig-dev && docker-php-ext-install mbstring
 ```
 
 Optional: ext-pcntl gives
