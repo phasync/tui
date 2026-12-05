@@ -648,7 +648,7 @@ Tui::run(fn() => new Box(new Canvas(draw: function (CanvasContext $c) use ($s) {
 ```
 
 `new Canvas(?Closure $draw = null, string $marker = 'auto', key:, id:, class:, style:, width:,
-height:, onMouse:)`. The closure gets a `CanvasContext`: phasync/canvas's `Context` (its README
+height:, onMouse:)`. The closure gets a `CanvasContext`: charm/canvas's `Context` (its README
 lists the methods: paths with `beginPath`, `moveTo`, `lineTo`, `arc`, `arcTo`, `ellipse`,
 `bezierCurveTo`, `quadraticCurveTo`, `rect`, `roundRect`, `closePath`; `fill`, `stroke`,
 `fillRect`, `strokeRect`, `clearRect`; `fillStyle`/`strokeStyle` with CSS colours or
@@ -692,9 +692,9 @@ carries the position in the canvas's units in `canvasX`/`canvasY` (the middle of
 returns false, the wheel only when it returns true.
 
 **Style**: `Canvas`. Its colour (the theme's accent; `text-` classes) is the starting `fillStyle`
-and `strokeStyle`, its background (`bg-` classes) what shows where nothing is drawn. Needs
-`ext-gd` (phasync/canvas draws in PHP and reads and writes images with GD; `ext-imagick` is an
-optional renderer, `\phasync\Canvas\Canvas::$renderer = 'imagick'`).
+and `strokeStyle`, its background (`bg-` classes) what shows where nothing is drawn. charm/canvas draws
+it in PHP (charm/canvas 0.3 still requires `ext-gd`, which it uses only to read and write images;
+`ext-imagick` is an optional renderer, `\Charm\Canvas\Canvas::$renderer = 'imagick'`).
 
 ## Markdown
 

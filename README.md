@@ -6,6 +6,23 @@ A terminal UI library for PHP built on a real terminal emulator. Think tmux as a
 window is a terminal, so a shell, `vim`, `htop` or Claude Code runs in a pane of your PHP program
 exactly as in a terminal, next to widgets that are themselves programs writing to a terminal.
 
+## Install
+
+```bash
+composer require fiber-interop/phasync phasync/tui
+```
+
+PHP 8.3 to 8.6 with ext-mbstring, and for now ext-gd: charm/canvas, which draws `Canvas`, still
+requires it (`docker-php-ext-install gd`, `apt install php8.3-gd`). Optional: ext-pcntl gives
+immediate resizes and terminal restore on SIGTERM; ext-swerve 0.1.0+ (`pie install
+phasync/ext-swerve`) captures `echo` of a PHP coroutine into a window.
+
+The first package is the event loop. phasync/tui runs on any loop through `fiber-interop/api`:
+if your application already runs on Revolt, Amp or ReactPHP, install `fiber-interop/revolt`,
+`fiber-interop/amp` or `fiber-interop/react` instead of `fiber-interop/phasync`, and the
+library uses the loop you have. (Without an adapter the first `Tui::run()` throws
+`fiber\NotConfiguredException` naming the four.) The phasync extension is not needed.
+
 This is a whole program, `examples/dashboard.php` (`php examples/dashboard.php`, with
 `--inline` for the three boxes in the shell's own scrollback, `--theme=light` or `mono`):
 
@@ -35,6 +52,9 @@ This is a whole program, `examples/dashboard.php` (`php examples/dashboard.php`,
 ```
 
 ```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
 use phasync\Tui\Component\{Log, Markdown, ProgressBar, Spinner};
 use phasync\Tui\Element\{Box, Column, Help, Row, Text};
 use phasync\Tui\{State, Tui};
@@ -97,6 +117,9 @@ Markdown viewer with a table of contents.
 The smallest program:
 
 ```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
 use phasync\Tui\{State, Tui};
 use phasync\Tui\Component\ProgressBar;
 use phasync\Tui\Element\{Column, Text};
@@ -134,6 +157,9 @@ Classes are for what has behaviour of its own. A chat-like log with an input lin
 shell:
 
 ```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
 use phasync\Tui\{Component, Key, Layout, Split, Tty};
 use phasync\Tui\Component\{Log, Terminal, TextInput};
 
@@ -173,22 +199,8 @@ In any terminal size: the log keeps its text and wraps it again whenever the ter
 resized, the shell is told its new size. Alt-Left/Alt-Right move between them; Ctrl-Q quits,
 which hangs the shell up and gives the terminal back, and `fiber\run()` returns.
 
-PHP 8.3+, MIT. Runs on any [fiber-interop](https://packagist.org/packages/fiber-interop/api)
-runtime: phasync, Revolt/AMPHP, ReactPHP.
-
-## Install
-
-```bash
-composer require fiber-interop/phasync phasync/tui
-```
-
-The first package is the event loop. phasync/tui runs on any loop through `fiber-interop/api`:
-if your application already runs on Revolt, Amp or ReactPHP, install `fiber-interop/revolt`,
-`fiber-interop/amp` or `fiber-interop/react` instead of `fiber-interop/phasync`, and the
-library uses the loop you have. (Without an adapter the first `Tui::run()` throws
-`fiber\NotConfiguredException` naming the four.) Optional: ext-swerve 0.1.0+
-(`pie install phasync/ext-swerve`) captures `echo` of a PHP coroutine into a window; ext-pcntl gives immediate
-resizes and terminal restore on SIGTERM. PHP 8.3 or later, ext-gd for `Canvas`.
+MIT. Runs on any [fiber-interop](https://packagist.org/packages/fiber-interop/api) runtime:
+phasync, Revolt/AMPHP, ReactPHP.
 
 **A first program**, `examples/kitchen-sink.php`: a little of everything on one screen, no
 class of its own. Tab moves the focus, the program binds Ctrl-Q to quit; `TUI_HEADLESS=80x22 php

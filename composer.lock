@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ab7965e49c6d79c1708533c35f73d951",
+    "content-hash": "e50052f85d47f80d24dbfaa3f1ee74f6",
     "packages": [
         {
             "name": "charm/canvas",
@@ -4590,7 +4590,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.3"
+        "php": ">=8.3",
+        "ext-mbstring": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"

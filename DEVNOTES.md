@@ -17,7 +17,7 @@ README.md and docs/.
       `widget/*` on origin (`git ls-remote origin 'refs/heads/widget/*'`).
 - [x] 3. Canvas element (src/Component/Canvas.php, CanvasContext.php); tests/Widgets/CanvasTest.php
 - [x] 4. graphs.php, README Graphics paragraph. It runs, but shows no axes, no cpu line and a
-      tiny photo until phasync/canvas fixes the gaps below; nothing in the example changes then.
+      tiny photo until charm/canvas fixes the gaps below; nothing in the example changes then.
 - [x] Sixel (SPEC 10.4's third protocol; asked for by Frode in continuation 3: "build the rest
       into tui for rendering to the protocols we support and are able to detect", the canvas
       fixes coming separately): emulator (DCS q, src/Internal/Sixel.php decode), device
@@ -28,13 +28,13 @@ README.md and docs/.
 - Left, outside tui: the push (`git push origin --delete widget/Markdown widget/Tabs
   widget/Tree`). Nothing else.
 
-### phasync/canvas gaps
+### charm/canvas gaps
 
-None since phasync/canvas 0.2.4 (required). 0.2 is a rewrite: the drawing is done in PHP on a
+None since phasync/canvas 0.2.4, now charm/canvas 0.3 (required; the same library renamed). 0.2 is a rewrite: the drawing is done in PHP on a
 pixel array (GD only reads and writes files), measured against headless Chrome (335 of 336
 conformance cases), with clip, transforms, stroke caps and joins, gradients and compositing
-correct; Imagick is an opt-in renderer there (`\phasync\Canvas\Canvas::$renderer`), slower than
-the PHP one on this kind of drawing. The element makes a `\phasync\Canvas\Canvas` and gives its
+correct; Imagick is an opt-in renderer there (`\Charm\Canvas\Canvas::$renderer`), slower than
+the PHP one on this kind of drawing. The element makes a `\Charm\Canvas\Canvas` and gives its
 `surface()` to `CanvasContext` (which extends the library's `Context`), so whichever renderer the
 library picks is used. `toDots()` lights a dot when at least half of it is covered (0.2.4), which
 keeps a quarter-cell line one Braille dot wide; the dot fixtures were recorded again with it.
