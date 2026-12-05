@@ -31,8 +31,8 @@ if your application already runs on Revolt, Amp or ReactPHP, install `fiber-inte
 library uses the loop you have. (Without an adapter the first `Tui::run()` throws
 `fiber\NotConfiguredException` naming the four.) The phasync extension is not needed.
 
-This is a whole program, `examples/dashboard.php` (`php vendor/phasync/tui/examples/dashboard.php`
-in your project, or `php examples/dashboard.php` in a clone; `--inline` for the three boxes in the
+This is a whole program, `examples/dashboard.php` (`php examples/dashboard.php` in a clone of this
+repository; from the next release also `php vendor/phasync/tui/examples/dashboard.php` in your project; `--inline` for the three boxes in the
 shell's own scrollback, `--theme=light` or `mono`):
 
 ```text
