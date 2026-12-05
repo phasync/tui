@@ -13,7 +13,15 @@ composer require fiber-interop/phasync phasync/tui
 ```
 
 PHP 8.3 to 8.6 with ext-mbstring, and for now ext-gd: charm/canvas, which draws `Canvas`, still
-requires it (`docker-php-ext-install gd`, `apt install php8.3-gd`). Optional: ext-pcntl gives
+requires it. Debian and Ubuntu: `apt install php8.3-gd php8.3-mbstring`. The official Docker images
+have mbstring; gd needs its libraries first, and FreeType and JPEG for text and photos:
+
+```bash
+apt-get update && apt-get install -y libpng-dev libjpeg-dev libfreetype-dev
+docker-php-ext-configure gd --with-freetype --with-jpeg && docker-php-ext-install gd
+```
+
+Optional: ext-pcntl gives
 immediate resizes and terminal restore on SIGTERM; ext-swerve 0.1.0+ (`pie install
 phasync/ext-swerve`) captures `echo` of a PHP coroutine into a window.
 
@@ -23,8 +31,9 @@ if your application already runs on Revolt, Amp or ReactPHP, install `fiber-inte
 library uses the loop you have. (Without an adapter the first `Tui::run()` throws
 `fiber\NotConfiguredException` naming the four.) The phasync extension is not needed.
 
-This is a whole program, `examples/dashboard.php` (`php examples/dashboard.php`, with
-`--inline` for the three boxes in the shell's own scrollback, `--theme=light` or `mono`):
+This is a whole program, `examples/dashboard.php` (`php vendor/phasync/tui/examples/dashboard.php`
+in your project, or `php examples/dashboard.php` in a clone; `--inline` for the three boxes in the
+shell's own scrollback, `--theme=light` or `mono`):
 
 ```text
  ⠇ deploying v2.4                                                                 staging · eu-west

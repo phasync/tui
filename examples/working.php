@@ -12,7 +12,7 @@
  * returns at once.
  */
 
-require __DIR__ . '/../vendor/autoload.php';
+require is_file(__DIR__ . '/../vendor/autoload.php') ? __DIR__ . '/../vendor/autoload.php' : __DIR__ . '/../../../autoload.php';
 
 use phasync\Tui\Component\ProgressBar;
 use phasync\Tui\Element\Column;

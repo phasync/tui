@@ -188,7 +188,8 @@ final class Tty extends TerminalDevice
             return;
         }
         if (!$this->isTerminal()) {
-            throw new \RuntimeException('Not a terminal: STDIN and STDOUT must be connected to a terminal');
+            throw new \RuntimeException('Not a terminal: STDIN and STDOUT must be connected to a terminal. Without one (a pipe, CI, a test), '
+                . 'Tui::headless($root, $cols, $rows) runs the same program on an in-memory terminal; the examples take --headless=COLSxROWS');
         }
         $this->restore = $restore;
         if ($this->native !== null) {

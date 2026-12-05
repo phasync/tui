@@ -11,7 +11,7 @@
  * one. Ctrl-Q quits.
  */
 
-require __DIR__ . '/../vendor/autoload.php';
+require is_file(__DIR__ . '/../vendor/autoload.php') ? __DIR__ . '/../vendor/autoload.php' : __DIR__ . '/../../../autoload.php';
 
 use phasync\Tui\Component;
 use phasync\Tui\Component\Log;
