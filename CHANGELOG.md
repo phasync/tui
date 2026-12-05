@@ -6,6 +6,7 @@
 - The examples run from a Composer install too (`php vendor/phasync/tui/examples/dashboard.php`), not only from a clone: they find `vendor/autoload.php` either way.
 - A program started without a terminal says, beside "Not a terminal", that `Tui::headless()` (or an example's `--headless=COLSxROWS`) runs it without one.
 - README: what ext-gd needs on the official Docker images (libpng, libjpeg, FreeType, and `docker-php-ext-configure gd --with-freetype --with-jpeg`).
+- Declares ext-mbstring, which it needs. README: Install at the top, every snippet a runnable program (with `<?php` and the autoloader, tested).
 
 ## 0.1.1 (2026-11-29)
 
