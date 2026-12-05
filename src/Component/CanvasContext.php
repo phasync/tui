@@ -2,16 +2,16 @@
 
 namespace phasync\Tui\Component;
 
-use phasync\Canvas\ColorParser;
-use phasync\Canvas\Context;
-use phasync\Canvas\Gradient;
-use phasync\Canvas\RendererInterface;
+use Charm\Canvas\ColorParser;
+use Charm\Canvas\Context;
+use Charm\Canvas\Gradient;
+use Charm\Canvas\RendererInterface;
 use phasync\Tui\Color;
 use phasync\Tui\Text;
 
 /**
  * The drawing context a `Canvas` gives its `draw:` closure: the browser's
- * `CanvasRenderingContext2D` of phasync/canvas (paths, fills, strokes, gradients, transforms,
+ * `CanvasRenderingContext2D` of charm/canvas (paths, fills, strokes, gradients, transforms,
  * `drawImage()`; see its README), measured in cells, plus what a terminal adds:
  *
  * - **Units are cells.** `(0, 0)` is the top-left corner of the canvas, `(width(), height())`

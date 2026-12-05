@@ -4,8 +4,55 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "191bfd45ca19dace9ea2ed1209155bd3",
+    "content-hash": "ab7965e49c6d79c1708533c35f73d951",
     "packages": [
+        {
+            "name": "charm/canvas",
+            "version": "0.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/charm-php/canvas.git",
+                "reference": "0072bf9a07e5fc1afa1389720a88c520bb203935"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/charm-php/canvas/zipball/0072bf9a07e5fc1afa1389720a88c520bb203935",
+                "reference": "0072bf9a07e5fc1afa1389720a88c520bb203935",
+                "shasum": ""
+            },
+            "require": {
+                "ext-gd": "*",
+                "php": ">=8.2"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^11.0"
+            },
+            "suggest": {
+                "ext-imagick": "Decodes more formats and enables toImagick() and fromImagick()"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Charm\\Canvas\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Frode Børli",
+                    "email": "frode@ennerd.com"
+                }
+            ],
+            "description": "The browser's 2D canvas API for PHP, over GD or Imagick",
+            "support": {
+                "issues": "https://github.com/charm-php/canvas/issues",
+                "source": "https://github.com/charm-php/canvas/tree/0.3.0"
+            },
+            "time": "2026-11-10T23:08:55+00:00"
+        },
         {
             "name": "fiber-interop/api",
             "version": "v0.3.3",
@@ -113,53 +160,6 @@
                 "source": "https://github.com/fiber-interop/scope/tree/v0.5.0"
             },
             "time": "2026-10-30T08:24:00+00:00"
-        },
-        {
-            "name": "phasync/canvas",
-            "version": "v0.2.5",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/phasync/canvas.git",
-                "reference": "9bed28507253d5226a618f08d4ec01e429bb36f2"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/phasync/canvas/zipball/9bed28507253d5226a618f08d4ec01e429bb36f2",
-                "reference": "9bed28507253d5226a618f08d4ec01e429bb36f2",
-                "shasum": ""
-            },
-            "require": {
-                "ext-gd": "*",
-                "php": ">=8.2"
-            },
-            "require-dev": {
-                "phpunit/phpunit": "^11.0"
-            },
-            "suggest": {
-                "ext-imagick": "Decodes more formats and enables toImagick() and fromImagick()"
-            },
-            "type": "library",
-            "autoload": {
-                "psr-4": {
-                    "phasync\\Canvas\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Frode Børli",
-                    "email": "frode@ennerd.com"
-                }
-            ],
-            "description": "The browser's 2D canvas API for PHP, over GD or Imagick",
-            "support": {
-                "issues": "https://github.com/phasync/canvas/issues",
-                "source": "https://github.com/phasync/canvas/tree/v0.2.5"
-            },
-            "time": "2026-11-02T15:07:51+00:00"
         }
     ],
     "packages-dev": [

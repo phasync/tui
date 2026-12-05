@@ -27,7 +27,7 @@ use phasync\Tui\Text;
  *         $c->fillText('load', 1, 1);
  *     }, class: 'h-10')
  *
- * The drawing API is phasync/canvas's `Context` (`beginPath`, `moveTo`, `lineTo`, `arc`,
+ * The drawing API is charm/canvas's `Context` (`beginPath`, `moveTo`, `lineTo`, `arc`,
  * `bezierCurveTo`, `rect`, `fill`, `stroke`, `fillRect`, `createLinearGradient`, `drawImage`,
  * `save`/`restore`, `translate`/`scale`/`rotate`, `globalAlpha` and the rest; see its README),
  * given as a `CanvasContext`: in cells as units, with text in real characters
@@ -61,7 +61,7 @@ use phasync\Tui\Text;
  * **Size**: it fills what the layout gives it (`width:`/`height:` and the `w-`/`h-` classes
  * size it). **Style**: `Canvas`; its colour (the theme's accent by default, `text-` classes) is
  * the starting `fillStyle` and `strokeStyle`, its background (`bg-` classes) the cells' where
- * nothing is drawn. Needs `ext-gd` or `ext-imagick` (phasync/canvas draws with them).
+ * nothing is drawn. charm/canvas draws it in PHP; its 0.3 still needs `ext-gd` to start (charm-php/canvas#2).
  */
 final class Canvas extends Component
 {
@@ -148,9 +148,9 @@ final class Canvas extends Component
         // The raster is the output grid itself: the cell size in pixels for `pixels`, the dots per
         // cell for the other markers (a pixel at least half covered is a dot: the same rule as
         // downsampling a finer raster, at a fraction of the work). The library picks the renderer:
-        // its PHP one, or Imagick when phasync\Canvas\Canvas::$renderer asks.
+        // its PHP one, or Imagick when Charm\Canvas\Canvas::$renderer asks.
         [$rx, $ry] = $resolution;
-        $raster = new \phasync\Canvas\Canvas($cols * $rx, $rows * $ry);
+        $raster = new \Charm\Canvas\Canvas($cols * $rx, $rows * $ry);
         $context = new CanvasContext($raster->surface(), $cols, $rows, $resolution, $resolution, $marker, $base->fg);
         if ($this->draw !== null) {
             ($this->draw)($context, $this);
@@ -199,7 +199,7 @@ final class Canvas extends Component
      * render, while the other cells keep showing what they do. A scrolling graph changes the
      * cells along its curve and not the space around it, and the terminal decodes only those.
      */
-    private function pixels(\phasync\Canvas\Canvas $raster, int $cols, int $rows, int $cw, int $ch): string
+    private function pixels(\Charm\Canvas\Canvas $raster, int $cols, int $rows, int $cw, int $ch): string
     {
         $surface = $raster->surface();
         $w = $cols * $cw;

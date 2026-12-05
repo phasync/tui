@@ -13,7 +13,7 @@ use phasync\Tui\State;
 use phasync\Tui\Tui;
 
 /**
- * What phasync/canvas (written alongside this version) does not do yet, so a test of a drawing
+ * What charm/canvas (written alongside this version) does not do yet, so a test of a drawing
  * that needs it is skipped with the reason instead of recording a wrong picture: null when the
  * operation works.
  */
@@ -21,7 +21,7 @@ function canvasGap(string $operation): ?string
 {
     static $gaps = [];
     $gaps[$operation] ??= (function () use ($operation): string {
-        $canvas = new \phasync\Canvas\Canvas(40, 40);
+        $canvas = new \Charm\Canvas\Canvas(40, 40);
         $c = $canvas->getContext();
         $c->setTransform(10, 0, 0, 10, 0, 0);
         $c->strokeStyle = $c->fillStyle = '#ff0000';
@@ -41,11 +41,11 @@ function canvasGap(string $operation): ?string
                 })(),
             };
         } catch (\Throwable $e) {
-            return "phasync/canvas: $operation fails (" . $e->getMessage() . ')';
+            return "charm/canvas: $operation fails (" . $e->getMessage() . ')';
         }
         // (a correct context draws in the middle, at (10..30, 10..30) after the scale)
         $alpha = (imagecolorat($canvas->toGd(), 20, 20) >> 24) & 127;
-        return $alpha < 127 ? '' : "phasync/canvas: $operation does not apply the transform yet";
+        return $alpha < 127 ? '' : "charm/canvas: $operation does not apply the transform yet";
     })();
     return $gaps[$operation] === '' ? null : $gaps[$operation];
 }
@@ -141,7 +141,7 @@ it('covers the same cells on braille and on pixels (Kitty), and draws text in ch
         $covered['pixelsText'] = $t->surface->line(6);
     });
     // the same cells but at a shape's edge, where a cell drawn on in one and not the other is
-    // next to cells drawn on in both (phasync/canvas's toDots() scales bilinearly, so an edge
+    // next to cells drawn on in both (charm/canvas's toDots() scales bilinearly, so an edge
     // may reach a dot further or less far than the pixels: see DEVNOTES)
     $braille = array_values(array_filter($covered['braille']));
     $pixels = array_values(array_filter($covered['pixels']));

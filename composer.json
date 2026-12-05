@@ -21,7 +21,7 @@
     "require": {
         "php": ">=8.3",
         "fiber-interop/api": "^0.3.3",
-        "phasync/canvas": "^0.2.5"
+        "charm/canvas": "^0.3"
     },
     "require-dev": {
         "fiber-interop/phasync": "^0.4.2",

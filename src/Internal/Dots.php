@@ -9,7 +9,7 @@ use phasync\Tui\Color;
  * what a terminal device without an image protocol shows for image cells (quarter blocks).
  *
  * A bitmap is `['width' => w, 'height' => h, 'on' => one byte per dot (0 off), 'rgb' => three
- * bytes per dot]`, rows top to bottom: what phasync/canvas's `toDots()` returns. Each marker
+ * bytes per dot]`, rows top to bottom: what charm/canvas's `toDots()` returns. Each marker
  * takes a fixed number of dots per cell (`RESOLUTION`) and makes one cell of each: a glyph, its
  * foreground and its background (`Color::DEFAULT` where nothing is drawn).
  */

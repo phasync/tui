@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         # (the library runs on 8.3; its test suite, Pest 5, needs 8.4)
-        php: ['8.4', '8.5']
+        php: ['8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2

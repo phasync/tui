@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Requires charm/canvas instead of phasync/canvas, which it supersedes (the same library, namespace `Charm\Canvas`). (#1)
+
 ## 0.1.1 (2026-11-29)
 
 - Sixel images keep their colours and transparency with the GD bundled with PHP (Docker's `docker-php-ext-install gd`, setup-php): its quantiser turned pure red into `fc0305` and painted transparent pixels near-black. An image of at most 256 colours is now encoded with its exact colours, and opacity comes from each source pixel; GD's quantiser reduces only larger palettes.
