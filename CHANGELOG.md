@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- README: the php:8.6 Docker images have no mbstring; how to install it.
 - Requires charm/canvas instead of phasync/canvas, which it supersedes (the same library, namespace `Charm\Canvas`). (#1)
 - The examples run from a Composer install too (`php vendor/phasync/tui/examples/dashboard.php`), not only from a clone: they find `vendor/autoload.php` either way.
 - A program started without a terminal says, beside "Not a terminal", that `Tui::headless()` (or an example's `--headless=COLSxROWS`) runs it without one.
