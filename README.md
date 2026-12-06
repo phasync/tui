@@ -58,7 +58,7 @@ fiber\run(function () use ($s) {
 
 That is a whole program: a line and a progress bar as a live region under the shell's output,
 counting to 100%. The closure is the screen; it is rendered again whenever a `State` it read
-changes, here from a coroutine. It binds no quit key (add `keys: ['ctrl+q' => ['quit', 'quit']]`, as `examples/working.php` does); `Tui::run()` shows the same screen full screen,
+changes, here from a coroutine. `keys:` binds ctrl+q to quit (the name after the action is what a key bar shows). `Tui::run()` shows the same screen full screen,
 `Tui::headless()` on an in-memory terminal for tests (`examples/working.php` runs both ways).
 `fiber\go()` is `fiber\go()` for a coroutine of the program: its exception ends the program, and
 it stops with the program when it waits with `fiber\sleep()`; both must be called inside
