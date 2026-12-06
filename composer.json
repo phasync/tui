@@ -1,6 +1,12 @@
 {
     "name": "phasync/tui",
-    "description": "Terminal UI library for PHP built on a real terminal emulator: surfaces, ptys, viewports, layouts and components.",
+    "description": "Terminal UI library for PHP built on a real terminal emulator: surfaces, ptys, viewports, layouts, components and widgets.",
+    "homepage": "https://phasync.github.io/tui/",
+    "support": {
+        "issues": "https://github.com/phasync/tui/issues",
+        "source": "https://github.com/phasync/tui",
+        "docs": "https://phasync.github.io/tui/"
+    },
     "type": "library",
     "license": "MIT",
     "keywords": [
