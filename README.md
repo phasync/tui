@@ -12,8 +12,8 @@ exactly as in a terminal, next to widgets that are themselves programs writing t
 composer require fiber-interop/phasync phasync/tui
 ```
 
-PHP 8.3 to 8.6 with ext-mbstring, and for now ext-gd: charm/canvas, which draws `Canvas`, still
-requires it. Debian and Ubuntu: `apt install php8.3-gd php8.3-mbstring`. The official Docker images
+PHP 8.3 to 8.6 with ext-mbstring, and ext-gd, which the drawing library behind `Canvas` requires
+(phasync/canvas with tui 0.1.1, the current release; charm/canvas from the next release). Debian and Ubuntu: `apt install php8.3-gd php8.3-mbstring`. The official Docker images
 up to 8.5 have mbstring, the php:8.6 ones do not; gd needs its libraries first, and FreeType and
 JPEG for text and photos:
 
@@ -33,6 +33,49 @@ if your application already runs on Revolt, Amp or ReactPHP, install `fiber-inte
 `fiber-interop/amp` or `fiber-interop/react` instead of `fiber-interop/phasync`, and the
 library uses the loop you have. (Without an adapter the first `Tui::run()` throws
 `fiber\NotConfiguredException` naming the four.) The phasync extension is not needed.
+
+## A first program
+
+The smallest program, a line and a progress bar under the shell's output:
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use phasync\Tui\{State, Tui};
+use phasync\Tui\Component\ProgressBar;
+use phasync\Tui\Element\{Column, Text};
+
+$s = new State(['done' => 0]);
+fiber\run(function () use ($s) {
+    fiber\go(function () use ($s) { for ($i = 1; $i <= 100; $i++) { fiber\sleep(0.05); $s->done = $i; } });
+    Tui::inline(fn() => new Column([
+        new Text("Working… {$s->done}%"),
+        new ProgressBar($s->done / 100),
+    ]), keys: ['ctrl+q' => ['quit', 'quit']]);
+});
+```
+
+That is a whole program: a line and a progress bar as a live region under the shell's output,
+counting to 100%. The closure is the screen; it is rendered again whenever a `State` it read
+changes, here from a coroutine. It binds no quit key (add `keys: ['ctrl+q' => ['quit', 'quit']]`, as `examples/working.php` does); `Tui::run()` shows the same screen full screen,
+`Tui::headless()` on an in-memory terminal for tests (`examples/working.php` runs both ways).
+`fiber\go()` is `fiber\go()` for a coroutine of the program: its exception ends the program, and
+it stops with the program when it waits with `fiber\sleep()`; both must be called inside
+`fiber\run()`, which is why the program is wrapped in one. A loop that should run once per frame
+the terminal really gets (a game) waits with `Tui::nextFrame()` instead of `fiber\sleep()`: it
+returns after the frame was drawn and sent, with the seconds since the one before.
+
+Such a program takes input without a class too: `keys:` on the runner binds keys to closures
+(`Tui::run($screen, keys: ['ctrl+n' => [fn() => add($s), 'new card']])`), every element takes
+`onKey:` (keys that apply while the focus is in it; an element with nothing focusable inside is a stop of the Tab walk itself), `onMouse:` (presses, drags and the
+release of a drag, with what it was dropped on) and `focused:` (the focus follows the state:
+`focused: $s->sel === $i`; a `ScrollView` keeps the focused, and the `selected:`, card in view),
+and a handler may await a dialog:
+`fiber\await(Confirm::ask('Delete', 'Delete the card?'))`, `Dialog::open(new Dialog(...))`. See
+[docs/components.md](docs/components.md#without-a-class).
+
+## A bigger program: the dashboard
 
 This is a whole program, `examples/dashboard.php` (`php examples/dashboard.php` in a clone of this
 repository; from the next release also `php vendor/phasync/tui/examples/dashboard.php` in your project; `--inline` for the three boxes in the
@@ -126,44 +169,7 @@ screens like it: a log tail with a filter, a form in a dialog, a file list with 
 tabbed shell host, a table with a search box, a chat pane, settings, a live chart and a
 Markdown viewer with a table of contents.
 
-The smallest program:
-
-```php
-<?php
-require __DIR__ . '/vendor/autoload.php';
-
-use phasync\Tui\{State, Tui};
-use phasync\Tui\Component\ProgressBar;
-use phasync\Tui\Element\{Column, Text};
-
-$s = new State(['done' => 0]);
-fiber\run(function () use ($s) {
-    fiber\go(function () use ($s) { for ($i = 1; $i <= 100; $i++) { fiber\sleep(0.05); $s->done = $i; } });
-    Tui::inline(fn() => new Column([
-        new Text("Working… {$s->done}%"),
-        new ProgressBar($s->done / 100),
-    ]), keys: ['ctrl+q' => ['quit', 'quit']]);
-});
-```
-
-That is a whole program: a line and a progress bar as a live region under the shell's output,
-counting to 100%. The closure is the screen; it is rendered again whenever a `State` it read
-changes, here from a coroutine. It binds no quit key (add `keys: ['ctrl+q' => ['quit', 'quit']]`, as `examples/working.php` does); `Tui::run()` shows the same screen full screen,
-`Tui::headless()` on an in-memory terminal for tests (`examples/working.php` runs both ways).
-`fiber\go()` is `fiber\go()` for a coroutine of the program: its exception ends the program, and
-it stops with the program when it waits with `fiber\sleep()`; both must be called inside
-`fiber\run()`, which is why the program is wrapped in one. A loop that should run once per frame
-the terminal really gets (a game) waits with `Tui::nextFrame()` instead of `fiber\sleep()`: it
-returns after the frame was drawn and sent, with the seconds since the one before.
-
-Such a program takes input without a class too: `keys:` on the runner binds keys to closures
-(`Tui::run($screen, keys: ['ctrl+n' => [fn() => add($s), 'new card']])`), every element takes
-`onKey:` (keys that apply while the focus is in it; an element with nothing focusable inside is a stop of the Tab walk itself), `onMouse:` (presses, drags and the
-release of a drag, with what it was dropped on) and `focused:` (the focus follows the state:
-`focused: $s->sel === $i`; a `ScrollView` keeps the focused, and the `selected:`, card in view),
-and a handler may await a dialog:
-`fiber\await(Confirm::ask('Delete', 'Delete the card?'))`, `Dialog::open(new Dialog(...))`. See
-[docs/components.md](docs/components.md#without-a-class).
+## A program with a class
 
 Classes are for what has behaviour of its own. A chat-like log with an input line next to your
 shell:

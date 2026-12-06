@@ -25,13 +25,16 @@ function readmeCode(string $block): string
     return str_starts_with($block, $head) ? substr($block, strlen($head)) : $block;
 }
 
-it('opens with the dashboard, as examples/dashboard.php has it', function () {
+it('starts with the smallest program, then the dashboard as examples/dashboard.php has it', function () {
+    // blind test 4A: the first program a reader meets is the smallest one, not the 60-line dashboard
     $readme = (string) file_get_contents(__DIR__ . '/../../README.md');
     $dashboard = (string) file_get_contents(__DIR__ . '/../../examples/dashboard.php');
-    preg_match('/```php\n(.*?)```/s', $readme, $m);
-    expect(readmeCode($m[1]))->toBe(substr($dashboard, strpos($dashboard, 'use phasync')))
+    preg_match_all('/```php\n(.*?)```/s', $readme, $m, PREG_OFFSET_CAPTURE);
+    [$first, $second] = [$m[1][0], $m[1][1]];
+    expect($first[0])->toContain('Working…')
+        ->and(readmeCode($second[0]))->toBe(substr($dashboard, strpos($dashboard, 'use phasync')))
         ->and($readme)->toContain('docs/cookbook.md')
-        ->and(strpos($readme, '╭ build'))->toBeLessThan(strpos($readme, '```php'));     // the screenshot first
+        ->and(strpos($readme, '╭ build'))->toBeGreaterThan($first[1])->toBeLessThan($second[1]);   // the dashboard's screen before its code
 });
 
 it('runs the one-file program of the README and of docs/components.md on an in-memory terminal', function (string $doc) {
